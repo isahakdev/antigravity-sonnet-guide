@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Antigravity গাইড — Sonnet-এর বানানো</title>
-<meta name="description" content="Google Antigravity মোবাইল অ্যাপের বাংলা গাইড — ফোন থেকে AI কোডিং এজেন্ট চালানো, অনুমোদন, GitHub ও Gemini সংযোগ। এই সাইটটি Claude Sonnet 5.6 নিজে বানিয়েছে।">
+<title>Antigravity Guide — Built by Sonnet</title>
+<meta name="description" content="A guide to the Google Antigravity mobile app — running AI coding agents from your phone, approvals, GitHub and Gemini connections. This site was built by Claude Sonnet 5.6 itself.">
 <style>
 :root{--bg:#f4f7fb;--card:#fff;--text:#12233a;--muted:#5a6b80;--accent:#2563eb;--accent2:#7c3aed;--line:#dbe4ef;--ok:#0f9d63;--warn:#d97706}
 body.dark{--bg:#0a1220;--card:#121e33;--text:#e8eff9;--muted:#9fb0c6;--line:#24344d;--accent:#5b9bff;--accent2:#b18cff}
@@ -48,7 +48,7 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.92rem}
 <header>
   <div class="logo">🛰️ Antigravity গাইড</div>
   <div class="controls">
-    <button id="langBtn" type="button">English</button>
+    <button id="langBtn" type="button">বাংলা</button>
     <button id="themeBtn" type="button">🌙</button>
   </div>
 </header>
@@ -166,7 +166,8 @@ footer{text-align:center;color:var(--muted);padding:2rem 1rem;font-size:.92rem}
   <p data-bn="এই গাইড ওয়েবসাইটটি Claude Sonnet 5.6 নিজে বানিয়েছে।" data-en="This guide website was built by Claude Sonnet 5.6 itself.">এই গাইড ওয়েবসাইটটি Claude Sonnet 5.6 নিজে বানিয়েছে।</p>
 </footer>
 <script>
-let lang='bn';
+let lang='en';
+document.querySelectorAll('[data-bn]').forEach(function(el){ el.textContent = el.dataset.en; });
 document.getElementById('langBtn').addEventListener('click',function(){
   lang = lang==='bn' ? 'en' : 'bn';
   document.documentElement.lang = lang;
