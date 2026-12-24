@@ -4,80 +4,196 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Isahak Ali">
-<meta name="theme-color" content="#2563eb">
+<meta name="theme-color" content="#fbfbfc">
+<meta name="color-scheme" content="light dark">
+<meta property="og:title" content="Antigravity Guide — Built by Sonnet">
+<meta property="og:description" content="Run AI coding agents from your phone with Google Antigravity — approvals, connections, prompts and safety.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://isahakdev.github.io/antigravity-sonnet-guide/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%B0%EF%B8%8F%3C/text%3E%3C/svg%3E">
 <title>Antigravity Guide — Built by Sonnet</title>
 <meta name="description" content="A guide to the Google Antigravity mobile app — running AI coding agents from your phone, approvals, GitHub and Gemini connections. This site was built by Claude Sonnet 5.6 itself.">
 <style>
-:root{--bg:#f4f7fb;--card:#fff;--text:#12233a;--muted:#5a6b80;--accent:#2563eb;--accent2:#7c3aed;--line:#dbe4ef;--ok:#0f9d63;--warn:#d97706}
-body.dark{--bg:#0a1220;--card:#121e33;--text:#e8eff9;--muted:#9fb0c6;--line:#24344d;--accent:#5b9bff;--accent2:#b18cff}
+:root{
+  --bg:#fbfbfc;--surface:#ffffff;--surface-2:#f4f5f7;--text:#0b0d12;--muted:#5b6472;
+  --accent:#4f46e5;--accent-hover:#4338ca;--accent-soft:rgba(79,70,229,.08);
+  --line:rgba(11,13,18,.09);--line-strong:rgba(11,13,18,.16);
+  --code-bg:#0d1117;--code-text:#e6edf3;
+  --shadow-sm:0 1px 2px rgba(11,13,18,.05),0 1px 3px rgba(11,13,18,.04);
+  --shadow-md:0 4px 16px rgba(11,13,18,.06),0 12px 32px rgba(11,13,18,.06);
+  --shadow-lg:0 12px 32px rgba(11,13,18,.09),0 32px 64px rgba(11,13,18,.10);
+  --radius:16px;--container:1080px;
+  color-scheme:light;
+}
+body.dark{
+  --bg:#08090c;--surface:#101218;--surface-2:#161922;--text:#f4f5f7;--muted:#9aa3b2;
+  --accent:#818cf8;--accent-hover:#a5b4fc;--accent-soft:rgba(129,140,248,.13);
+  --line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.18);
+  --code-bg:#0d1117;--code-text:#e6edf3;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+  --shadow-md:0 4px 16px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.3);
+  --shadow-lg:0 12px 32px rgba(0,0,0,.45),0 32px 64px rgba(0,0,0,.4);
+  color-scheme:dark;
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Bengali",sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,"Noto Sans Bengali",sans-serif;
+  background:var(--bg);color:var(--text);line-height:1.65;font-size:16.5px;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+  transition:background .25s ease,color .25s ease;
+}
 ::selection{background:var(--accent);color:#fff}
-header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line);box-shadow:0 6px 24px rgba(18,35,58,.07)}
-.navwrap{max-width:1080px;margin:0 auto;padding:.65rem 1rem;display:flex;justify-content:space-between;align-items:center;gap:.75rem}
-.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;color:var(--text);text-decoration:none;white-space:nowrap;font-size:1.02rem}
-.logo-mark{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:1.05rem;flex:none;box-shadow:0 6px 16px rgba(37,99,235,.3)}
-.logo small{display:block;font-weight:600;color:var(--muted);font-size:.7rem;line-height:1.15;letter-spacing:.02em}
-nav.mainnav{display:flex;gap:.15rem;align-items:center}
-nav.mainnav a{color:var(--muted);text-decoration:none;font-weight:600;font-size:.9rem;padding:.45rem .6rem;border-radius:999px;white-space:nowrap}
-nav.mainnav a:hover,nav.mainnav a.active{color:var(--accent);background:var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--text);color:var(--bg);padding:.7rem 1.1rem;border-radius:0 0 12px 0;z-index:100;font-weight:600}
+.skip:focus{left:0}
+/* ---------- Glass sticky navbar ---------- */
+header{
+  position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
+  border-bottom:1px solid var(--line);
+}
+.navwrap{max-width:var(--container);margin:0 auto;padding:.55rem clamp(1rem,4vw,1.5rem);display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:60px}
+.logo{display:inline-flex;align-items:center;gap:.6rem;font-weight:650;letter-spacing:-.01em;color:var(--text);text-decoration:none;white-space:nowrap;font-size:.98rem;min-height:44px}
+.logo-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-size:.95rem;flex:none;box-shadow:var(--shadow-sm)}
+body.dark .logo-mark{background:#4f46e5}
+.logo small{display:block;font-weight:500;color:var(--muted);font-size:.68rem;line-height:1.2;letter-spacing:.01em}
+nav.mainnav{display:flex;gap:.1rem;align-items:center}
+nav.mainnav a{color:var(--muted);text-decoration:none;font-weight:550;font-size:.875rem;padding:.55rem .65rem;border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;transition:color .15s,background .15s}
+nav.mainnav a:hover{color:var(--text);background:var(--surface-2)}
+nav.mainnav a.active{color:var(--accent);background:var(--accent-soft)}
 .controls{display:flex;gap:.45rem;align-items:center;flex:none}
-#menuBtn{display:none;width:42px;height:42px;padding:0;border-radius:12px;font-size:1.25rem;line-height:1}
-.mobilemenu{display:none;border-top:1px solid var(--line);padding:.6rem 1rem 1rem;background:var(--card)}
+.controls button{min-width:44px}
+#menuBtn{display:none;width:44px;height:44px;padding:0;font-size:1.15rem;line-height:1}
+.mobilemenu{display:none;border-top:1px solid var(--line);padding:.5rem clamp(1rem,4vw,1.5rem) 1rem;max-width:var(--container);margin:0 auto}
 .mobilemenu.open{display:block}
-.mobilemenu a{display:block;padding:.72rem .8rem;color:var(--text);text-decoration:none;font-weight:650;border-radius:12px}
-.mobilemenu a:hover,.mobilemenu a.active{background:var(--bg);color:var(--accent)}
-@media(max-width:900px){nav.mainnav{display:none}#menuBtn{display:grid;place-items:center}}
-@media(min-width:901px){.mobilemenu{display:none!important}}
-@media(max-width:420px){.logo small{display:none}.controls button{padding:.35rem .6rem}}
-button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:.45rem .85rem;font-weight:600;min-height:42px;transition:transform .15s,box-shadow .15s}
-button:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(18,35,58,.12)}
-button.primary{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none}
-main{max-width:880px;margin:0 auto;padding:1rem}
-.hero,section{scroll-margin-top:88px}
-.hero{padding:2rem 0 1.2rem;text-align:center}
-.badge{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:.25rem .8rem;font-size:.85rem;color:var(--muted)}
-h1{font-size:clamp(1.8rem,6vw,2.8rem);line-height:1.25;margin:.9rem 0}
-.hero p{color:var(--muted);max-width:640px;margin:0 auto 1.2rem}
-.hero img,section img{width:100%;border-radius:18px;display:block;object-fit:cover}
-.hero img{max-height:380px}
-section{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:1.4rem;margin:1.1rem 0;box-shadow:0 8px 28px rgba(18,35,58,.05)}
-@media(max-width:560px){section{padding:1.1rem;border-radius:16px}main{padding:.75rem}}
-h2{font-size:1.45rem;margin-bottom:.7rem}
-h3{margin:.9rem 0 .4rem}
+.mobilemenu a{display:flex;align-items:center;min-height:48px;padding:.6rem .8rem;color:var(--text);text-decoration:none;font-weight:550;font-size:.98rem;border-radius:12px}
+.mobilemenu a:hover,.mobilemenu a.active{background:var(--surface-2);color:var(--accent)}
+@media(max-width:940px){nav.mainnav{display:none}#menuBtn{display:grid;place-items:center}}
+@media(min-width:941px){.mobilemenu{display:none!important}}
+@media(max-width:420px){.logo small{display:none}}
+/* ---------- Buttons / pill CTAs ---------- */
+button{
+  font:inherit;font-size:.9rem;cursor:pointer;border:1px solid var(--line-strong);
+  background:var(--surface);color:var(--text);border-radius:999px;
+  padding:.55rem 1.05rem;font-weight:550;min-height:44px;
+  box-shadow:var(--shadow-sm);
+  transition:background .15s,border-color .15s,transform .15s,box-shadow .15s;
+}
+button:hover{background:var(--surface-2);transform:translateY(-1px)}
+button:active{transform:translateY(0)}
+button.primary,.btn-primary{background:var(--accent);color:#fff;border:1px solid transparent}
+body.dark button.primary,body.dark .btn-primary{background:#4f46e5}
+button.primary:hover,.btn-primary:hover{background:var(--accent-hover);color:#fff}
+body.dark .btn-primary:hover{background:#4338ca}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:48px;padding:.7rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--line-strong);color:var(--text);background:var(--surface);box-shadow:var(--shadow-sm);transition:background .15s,transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
+.btn-primary{box-shadow:0 6px 20px rgba(79,70,229,.28)}
+/* ---------- Layout / type scale ---------- */
+main{max-width:var(--container);margin:0 auto;padding:0 clamp(1rem,4vw,1.5rem)}
+.hero,section{scroll-margin-top:84px}
+.hero{position:relative;padding:clamp(3.5rem,9vw,6.5rem) 0 clamp(2.5rem,6vw,4rem);text-align:center}
+.hero::before{content:"";position:absolute;inset:-40px 0 auto;height:420px;pointer-events:none;
+  background:radial-gradient(560px 300px at 50% 0%,var(--accent-soft),transparent 70%)}
+.hero>*{position:relative}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.4rem .95rem;font-size:.8rem;font-weight:550;color:var(--muted);box-shadow:var(--shadow-sm)}
+.badge::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+h1{font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.08;letter-spacing:-.032em;font-weight:700;margin:1.4rem auto 1.1rem;max-width:820px;text-wrap:balance}
+html[lang="bn"] h1,html[lang="bn"] h2{letter-spacing:normal;line-height:1.3}
+.hero p{color:var(--muted);font-size:clamp(1.02rem,2.4vw,1.2rem);line-height:1.6;max-width:640px;margin:0 auto}
+.hero-actions{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin:2rem 0 2.6rem}
+.hero img,section img{width:100%;border-radius:20px;display:block;object-fit:cover;border:1px solid var(--line);box-shadow:var(--shadow-lg)}
+.hero img{aspect-ratio:16/8.5;max-height:460px}
+@media(max-width:560px){.hero img{aspect-ratio:4/3}.hero-actions .btn{flex:1 1 auto}}
+section{padding:clamp(2.6rem,7vw,4.5rem) 0;border-top:1px solid var(--line)}
+.eyebrow{display:flex;align-items:center;gap:.55rem;font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.9rem}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);flex:none}
+html[lang="bn"] .eyebrow{letter-spacing:.02em;text-transform:none;font-size:.85rem}
+h2{font-size:clamp(1.55rem,4vw,2.15rem);line-height:1.15;letter-spacing:-.025em;font-weight:700;margin-bottom:1rem;max-width:720px;text-wrap:balance}
+h3{font-size:1.05rem;font-weight:650;letter-spacing:-.01em;margin:1.8rem 0 .6rem}
+section>p{max-width:720px}
 p,li{color:var(--muted)}
-ul,ol{padding-left:1.3rem;margin:.5rem 0}
-.grid{display:grid;gap:.9rem}
+section p+p{margin-top:.9rem}
+a{color:var(--accent);text-underline-offset:3px}
+/* ---------- Cards / grid ---------- */
+.grid{display:grid;gap:1rem;margin:1.6rem 0}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.card{border:1px solid var(--line);border-radius:16px;padding:1rem}
-.card b{color:var(--text)}
-.demo{border:1px dashed var(--accent);border-radius:16px;padding:1rem;margin-top:.8rem}
-code{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.1rem .4rem;font-size:.9em;word-break:break-all}
-.prompt{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1rem;white-space:pre-wrap;color:var(--text);font-size:.95rem;margin:.6rem 0}
-.tabs{display:flex;gap:.5rem;margin:.8rem 0;flex-wrap:wrap}
-.tab.active{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border:none}
-label.check{display:flex;gap:.6rem;align-items:flex-start;padding:.55rem 0;border-bottom:1px solid var(--line);color:var(--muted);cursor:pointer}
-details{border-bottom:1px solid var(--line);padding:.7rem 0}
-summary{cursor:pointer;font-weight:700;color:var(--text)}
-a{color:var(--accent)}
-footer{margin-top:2.2rem;background:var(--card);border-top:1px solid var(--line);color:var(--muted);font-size:.93rem}
-.footerwrap{max-width:1080px;margin:0 auto;padding:2.2rem 1rem 1.4rem;display:grid;gap:1.6rem}
-@media(min-width:760px){.footerwrap{grid-template-columns:1.4fr 1fr 1fr}}
-footer h3{color:var(--text);margin:0 0 .6rem;font-size:1rem}
-footer a{color:var(--muted);text-decoration:none}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
+.card b{color:var(--text);font-weight:650;font-size:1rem;display:block;margin-bottom:.45rem;letter-spacing:-.01em}
+.card p{font-size:.95rem}
+/* ---------- Demo / code ---------- */
+.demo{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(1.3rem,4vw,2rem);margin-top:1.6rem;box-shadow:var(--shadow-md);max-width:720px}
+.demo .controls{flex-wrap:wrap;margin-top:1.1rem!important}
+.demo button{min-height:48px;padding:.65rem 1.4rem}
+code{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:.12rem .45rem;font-size:.88em;color:var(--text);word-break:break-all}
+.prompt{
+  position:relative;background:var(--code-bg);color:var(--code-text);
+  border:1px solid rgba(255,255,255,.1);border-radius:14px;
+  padding:2.6rem 1.25rem 1.25rem;white-space:pre-wrap;word-break:break-word;
+  font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:.88rem;line-height:1.65;margin:1rem 0 .8rem;box-shadow:var(--shadow-md);max-width:820px;
+}
+.prompt::before{content:"● ● ●";position:absolute;top:.75rem;left:1.1rem;font-size:.55rem;letter-spacing:.35em;color:#5b6472}
+.prompt::after{content:"";position:absolute;top:2.05rem;left:0;right:0;height:1px;background:rgba(255,255,255,.09)}
+/* ---------- Tabs / steps / lists ---------- */
+.tabs{display:inline-flex;gap:.25rem;margin:.4rem 0 1.6rem;padding:.3rem;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;flex-wrap:wrap;max-width:100%}
+.tab{border:1px solid transparent;background:transparent;box-shadow:none;color:var(--muted)}
+.tab:hover{background:transparent;transform:none;color:var(--text)}
+.tab.active{background:var(--surface);color:var(--text);border-color:var(--line);box-shadow:var(--shadow-sm)}
+ol{list-style:none;counter-reset:step;max-width:760px;display:grid;gap:.4rem}
+ol li{counter-increment:step;position:relative;padding:.85rem 1rem .85rem 3.4rem;border-radius:14px;transition:background .15s}
+ol li:hover{background:var(--surface)}
+ol li::before{content:counter(step);position:absolute;left:.85rem;top:.8rem;width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:.82rem;font-weight:700}
+ul{padding-left:1.25rem;margin:.6rem 0;max-width:720px}
+ul li{padding:.3rem 0}
+ul li::marker{color:var(--accent)}
+#sources ul{list-style:none;padding:0;display:grid;gap:.7rem;max-width:760px}
+#sources ul li{padding:0}
+#sources ul a{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:52px;padding:.8rem 1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:14px;color:var(--text);text-decoration:none;font-weight:550;font-size:.95rem;box-shadow:var(--shadow-sm);transition:border-color .15s,transform .15s,box-shadow .15s}
+#sources ul a::after{content:"↗";color:var(--muted);flex:none}
+#sources ul a:hover{border-color:var(--line-strong);transform:translateY(-1px);box-shadow:var(--shadow-md);color:var(--accent)}
+/* ---------- Checklist / FAQ ---------- */
+label.check{display:flex;gap:.8rem;align-items:flex-start;padding:1rem .9rem;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--muted);cursor:pointer;margin:.6rem 0;max-width:760px;min-height:52px;box-shadow:var(--shadow-sm);transition:border-color .15s}
+label.check:hover{border-color:var(--line-strong)}
+label.check input{width:21px;height:21px;flex:none;margin-top:.15rem;accent-color:var(--accent);cursor:pointer}
+details{border-bottom:1px solid var(--line);max-width:820px}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;color:var(--text);list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:56px;padding:.9rem .2rem;font-size:1rem;letter-spacing:-.01em}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.35rem;font-weight:400;color:var(--muted);flex:none;transition:transform .2s ease}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 .2rem 1.2rem;max-width:720px}
+/* ---------- Footer ---------- */
+footer{margin-top:1rem;border-top:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:.92rem}
+.footerwrap{max-width:var(--container);margin:0 auto;padding:clamp(2.6rem,6vw,3.8rem) clamp(1rem,4vw,1.5rem) 2rem;display:grid;gap:2.2rem}
+@media(min-width:760px){.footerwrap{grid-template-columns:1.5fr 1fr 1fr}}
+footer h3{color:var(--text);margin:0 0 .8rem;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+html[lang="bn"] footer h3{letter-spacing:.02em;text-transform:none;font-size:.9rem}
+footer p{max-width:380px}
+footer a{color:var(--muted);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;transition:color .15s}
 footer a:hover{color:var(--accent)}
-.footerlinks{list-style:none;padding:0;margin:0;display:grid;gap:.45rem}
-.footerbottom{border-top:1px solid var(--line);padding:1rem;text-align:center}
-#backTop{position:fixed;right:1rem;bottom:1rem;z-index:60;width:48px;height:48px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;font-size:1.25rem;box-shadow:0 10px 26px rgba(37,99,235,.38);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s}
+.footerlinks{list-style:none;padding:0;margin:0;display:grid}
+.footerlinks li{padding:0}
+.footerbottom{border-top:1px solid var(--line)}
+.footerbottom p{max-width:var(--container);margin:0 auto;padding:1.2rem clamp(1rem,4vw,1.5rem);font-size:.85rem}
+#backTop{position:fixed;right:1rem;bottom:1rem;z-index:60;width:48px;height:48px;min-height:48px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--text);font-size:1.15rem;box-shadow:var(--shadow-md);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;padding:0}
 #backTop.show{opacity:1;pointer-events:auto;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,#backTop{transition:none}}
-.status{font-weight:700;margin-top:.6rem}
+.status{font-weight:600;color:var(--text);margin-top:1rem}
+.status:empty{margin-top:0}
+/* ---------- Reveal on scroll ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
 </style>
 </head>
 <body>
+<a class="skip" href="#what" data-en="Skip to content" data-bn="মূল বিষয়ে যান">Skip to content</a>
 <header>
   <div class="navwrap">
     <a class="logo" href="#home" aria-label="Antigravity Guide — home">
@@ -116,10 +232,13 @@ footer a:hover{color:var(--accent)}
     <span class="badge" data-bn="এই ওয়েবসাইটটি Claude Sonnet 5.6 নিজে বানিয়েছে" data-en="This website was built by Claude Sonnet 5.6 itself">এই ওয়েবসাইটটি Claude Sonnet 5.6 নিজে বানিয়েছে</span>
     <h1 data-bn="পকেটেই আপনার AI কোডিং টিমের কন্ট্রোল রুম" data-en="Your AI coding team's control room, right in your pocket">পকেটেই আপনার AI কোডিং টিমের কন্ট্রোল রুম</h1>
     <p data-bn="Google Antigravity-এর মোবাইল অ্যাপ দিয়ে ফোন থেকেই AI কোডিং এজেন্ট চালু করুন, কাজ দেখুন, আর গুরুত্বপূর্ণ ধাপে অনুমোদন দিন — ল্যাপটপ ছাড়াই।" data-en="With Google Antigravity's mobile app, launch AI coding agents from your phone, watch their work, and approve important steps — no laptop needed.">Google Antigravity-এর মোবাইল অ্যাপ দিয়ে ফোন থেকেই AI কোডিং এজেন্ট চালু করুন, কাজ দেখুন, আর গুরুত্বপূর্ণ ধাপে অনুমোদন দিন — ল্যাপটপ ছাড়াই।</p>
+    <div class="hero-actions"><a class="btn btn-primary" href="#start" data-en="Get started" data-bn="শুরু করুন">Get started</a><a class="btn" href="#demo" data-en="Try the approval demo" data-bn="অনুমোদন ডেমো দেখুন">Try the approval demo</a></div>
+    
     <img src="https://drupart.cz/sites/drupart.cz/files/2023-05/mobile-app-development.jpg" alt="ফোনে কোড দেখছেন একজন ডেভেলপার">
   </div>
 
   <section id="what">
+    <p class="eyebrow" data-en="Overview" data-bn="সংক্ষেপে">Overview</p>
     <h2 data-bn="Antigravity কী?" data-en="What is Antigravity?">Antigravity কী?</h2>
     <p data-bn="Antigravity হলো Google-এর এজেন্ট-ভিত্তিক সফটওয়্যার বানানোর প্ল্যাটফর্ম। এখানে AI এজেন্টরা আপনার নির্দেশে কোড লেখে, ফাইল বদলায়, টার্মিনাল কমান্ড চালায় আর ব্রাউজারে যাচাই করে। মোবাইল অ্যাপটি সেই কাজের রিমোট কন্ট্রোল: ফোন থেকে নতুন কাজ শুরু করা, চলমান কাজ দেখা, প্রশ্নের উত্তর দেওয়া আর টার্মিনাল কমান্ড অনুমোদন বা বাতিল করা যায়।" data-en="Antigravity is Google's agent-based software-building platform. AI agents write code, edit files, run terminal commands and verify in a browser under your direction. The mobile app is the remote control for that work: start new tasks, watch running work, answer questions, and approve or deny terminal commands from your phone.">Antigravity হলো Google-এর এজেন্ট-ভিত্তিক সফটওয়্যার বানানোর প্ল্যাটফর্ম। এখানে AI এজেন্টরা আপনার নির্দেশে কোড লেখে, ফাইল বদলায়, টার্মিনাল কমান্ড চালায় আর ব্রাউজারে যাচাই করে। মোবাইল অ্যাপটি সেই কাজের রিমোট কন্ট্রোল: ফোন থেকে নতুন কাজ শুরু করা, চলমান কাজ দেখা, প্রশ্নের উত্তর দেওয়া আর টার্মিনাল কমান্ড অনুমোদন বা বাতিল করা যায়।</p>
     <div class="grid">
@@ -130,6 +249,7 @@ footer a:hover{color:var(--accent)}
   </section>
 
   <section id="demo">
+    <p class="eyebrow" data-en="Interactive demo" data-bn="ইন্টারঅ্যাক্টিভ ডেমো">Interactive demo</p>
     <h2 data-bn="অনুমোদন ডেমো — নিজে চেষ্টা করুন" data-en="Approval demo — try it yourself">অনুমোদন ডেমো — নিজে চেষ্টা করুন</h2>
     <p data-bn="এজেন্ট গুরুত্বপূর্ণ কমান্ড চালানোর আগে আপনার অনুমতি চায়। নিচের ডেমোতে অনুমোদন বা বাতিল করে দেখুন কেমন লাগে:" data-en="Agents ask permission before important commands. Try approving or denying in this demo:">এজেন্ট গুরুত্বপূর্ণ কমান্ড চালানোর আগে আপনার অনুমতি চায়। নিচের ডেমোতে অনুমোদন বা বাতিল করে দেখুন কেমন লাগে:</p>
     <div class="demo">
@@ -144,6 +264,7 @@ footer a:hover{color:var(--accent)}
   </section>
 
   <section id="start">
+    <p class="eyebrow" data-en="Getting started" data-bn="শুরু করুন">Getting started</p>
     <h2 data-bn="ধাপে ধাপে শুরু" data-en="Getting started, step by step">ধাপে ধাপে শুরু</h2>
     <div class="tabs">
       <button class="tab active" type="button" onclick="showTab('cloud',this)" data-bn="☁️ ক্লাউড এজেন্ট" data-en="☁️ Cloud agent">☁️ ক্লাউড এজেন্ট</button>
@@ -170,12 +291,14 @@ footer a:hover{color:var(--accent)}
   </section>
 
   <section id="connect">
+    <p class="eyebrow" data-en="Integrations" data-bn="সংযোগ">Integrations</p>
     <h2 data-bn="GitHub ও Gemini Helium সংযোগ" data-en="Connecting GitHub and Gemini Helium">GitHub ও Gemini Helium সংযোগ</h2>
     <p data-bn="GitHub রিপোজিটরি সংযুক্ত করলে ক্লাউড এজেন্ট সরাসরি আপনার বিদ্যমান প্রজেক্টে কাজ শুরু করতে পারে — নতুন ফিচার, বাগ ঠিক করা বা ওয়েবসাইট হালনাগাদ। কাজ শেষে পরিবর্তনগুলো নিজে যাচাই করে তারপর মার্জ বা পুশ করুন; এজেন্টের কথায় অন্ধভাবে ভরসা করবেন না।" data-en="Connect a GitHub repository and a cloud agent can start work directly on your existing project — a new feature, a bug fix, or a website update. Verify the changes yourself before merging or pushing; never trust the agent blindly.">GitHub রিপোজিটরি সংযুক্ত করলে ক্লাউড এজেন্ট সরাসরি আপনার বিদ্যমান প্রজেক্টে কাজ শুরু করতে পারে — নতুন ফিচার, বাগ ঠিক করা বা ওয়েবসাইট হালনাগাদ। কাজ শেষে পরিবর্তনগুলো নিজে যাচাই করে তারপর মার্জ বা পুশ করুন; এজেন্টের কথায় অন্ধভাবে ভরসা করবেন না।</p>
     <p data-bn="Antigravity-এর ভেতরে Google-এর Gemini মডেলগুলোই মূল শক্তি; নতুন Helium-এর মতো হালকা ও দ্রুত মডেল এলে মডেল বাছাইয়ের জায়গা থেকে সেটি বেছে নেওয়া যায় কিনা দেখুন। কোন মডেল আপনার প্ল্যানে আছে, তা অ্যাপের ভেতরেই যাচাই করুন — প্ল্যান অনুযায়ী মডেলের সুযোগ বদলায়।" data-en="Google's Gemini models power Antigravity; when a light, fast model like the new Helium arrives, check the model picker to select it. Verify which models your plan includes inside the app — model access varies by plan.">Antigravity-এর ভেতরে Google-এর Gemini মডেলগুলোই মূল শক্তি; নতুন Helium-এর মতো হালকা ও দ্রুত মডেল এলে মডেল বাছাইয়ের জায়গা থেকে সেটি বেছে নেওয়া যায় কিনা দেখুন। কোন মডেল আপনার প্ল্যানে আছে, তা অ্যাপের ভেতরেই যাচাই করুন — প্ল্যান অনুযায়ী মডেলের সুযোগ বদলায়।</p>
   </section>
 
   <section id="prompts">
+    <p class="eyebrow" data-en="Prompt library" data-bn="প্রম্পট সংগ্রহ">Prompt library</p>
     <h2 data-bn="ফোন থেকে ওয়েবসাইট বানানোর আইডিয়া ও কপি প্রম্পট" data-en="Website ideas from your phone, with copy-ready prompts">ফোন থেকে ওয়েবসাইট বানানোর আইডিয়া ও কপি প্রম্পট</h2>
     <ul>
       <li data-bn="নিজের পোর্টফোলিও সাইট — কাজ, দক্ষতা আর যোগাযোগ এক পেজে।" data-en="A personal portfolio site — work, skills and contact on one page.">নিজের পোর্টফোলিও সাইট — কাজ, দক্ষতা আর যোগাযোগ এক পেজে।</li>
@@ -190,6 +313,7 @@ footer a:hover{color:var(--accent)}
   </section>
 
   <section id="safety">
+    <p class="eyebrow" data-en="Safety" data-bn="নিরাপত্তা">Safety</p>
     <h2 data-bn="সীমাবদ্ধতা ও সতর্কতা চেকলিস্ট" data-en="Limits and safety checklist">সীমাবদ্ধতা ও সতর্কতা চেকলিস্ট</h2>
     <label class="check"><input type="checkbox"> <span data-bn="অনুমোদনের আগে প্রতিটি কমান্ড পড়ে বুঝেছি — অচেনা কমান্ড অনুমোদন দেব না।" data-en="I read and understand every command before approving — no approving unfamiliar commands.">অনুমোদনের আগে প্রতিটি কমান্ড পড়ে বুঝেছি — অচেনা কমান্ড অনুমোদন দেব না।</span></label>
     <label class="check"><input type="checkbox"> <span data-bn="এজেন্টের বানানো কোড নিজে যাচাই করেছি; ভুল থাকতে পারে।" data-en="I verified the agent's code myself; it can contain mistakes.">এজেন্টের বানানো কোড নিজে যাচাই করেছি; ভুল থাকতে পারে।</span></label>
@@ -200,6 +324,7 @@ footer a:hover{color:var(--accent)}
   </section>
 
   <section id="faq">
+    <p class="eyebrow" data-en="FAQ" data-bn="প্রশ্নোত্তর">FAQ</p>
     <h2 data-bn="সাধারণ প্রশ্ন (FAQ)" data-en="Frequently asked questions">সাধারণ প্রশ্ন (FAQ)</h2>
     <details><summary data-bn="ফোন দিয়েই কি পুরো ওয়েবসাইট বানানো যাবে?" data-en="Can I build a whole website from my phone?">ফোন দিয়েই কি পুরো ওয়েবসাইট বানানো যাবে?</summary>
     <p data-bn="নির্দেশ দেওয়া, কাজ দেখা আর অনুমোদন ফোন থেকেই হয়; ক্লাউড এজেন্ট ল্যাপটপ ছাড়াই কাজ করে। তবে সূক্ষ্ম এডিটিং আর চূড়ান্ত যাচাই কম্পিউটারে সহজ।" data-en="Directing, watching and approving all happen from the phone; cloud agents work without a laptop. Fine editing and final verification are still easier on a computer.">নির্দেশ দেওয়া, কাজ দেখা আর অনুমোদন ফোন থেকেই হয়; ক্লাউড এজেন্ট ল্যাপটপ ছাড়াই কাজ করে। তবে সূক্ষ্ম এডিটিং আর চূড়ান্ত যাচাই কম্পিউটারে সহজ।</p></details>
@@ -212,6 +337,7 @@ footer a:hover{color:var(--accent)}
   </section>
 
   <section id="sources">
+    <p class="eyebrow" data-en="References" data-bn="তথ্যসূত্র">References</p>
     <h2 data-bn="অফিসিয়াল তথ্যসূত্র" data-en="Official sources">অফিসিয়াল তথ্যসূত্র</h2>
     <ul>
       <li><a href="https://9to5google.com/2026/12/21/google-antigravity-android-iphone/" target="_blank" rel="noopener">9to5Google — Google releases Antigravity app on Android and iPhone</a></li>
@@ -314,6 +440,27 @@ const spy=new IntersectionObserver(function(entries){
   });
 },{rootMargin:'-30% 0px -60% 0px'});
 document.querySelectorAll('section[id]').forEach(function(sec){spy.observe(sec);});
+
+// Premium reveal-on-scroll (respecting reduced motion)
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var targets = document.querySelectorAll('.hero, section');
+  if(reduce || !('IntersectionObserver' in window)){ return; }
+  targets.forEach(function(el){ el.classList.add('reveal'); });
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
+    });
+  },{threshold:.08, rootMargin:'0px 0px -6% 0px'});
+  targets.forEach(function(el){ io.observe(el); });
+})();
+// Follow the system theme on first load; the toggle still overrides it
+(function(){
+  if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
+    document.body.classList.add('dark');
+    document.getElementById('themeBtn').textContent = '☀️';
+  }
+})();
 </script>
 </body>
 </html>
