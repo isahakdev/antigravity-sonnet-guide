@@ -4,7 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="author" content="Isahak Ali">
-<meta name="theme-color" content="#fbfbfc">
+<meta name="theme-color" id="themeColor" content="#f7f8fc">
+<script>(function(){try{var t=localStorage.getItem("antigravity-theme");if(t!=="dark"&&t!=="light"){t=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";}document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="light";}})();</script>
 <meta name="color-scheme" content="light dark">
 <meta property="og:title" content="Antigravity Guide — Built by Sonnet">
 <meta property="og:description" content="Run AI coding agents from your phone with Google Antigravity — approvals, connections, prompts and safety.">
@@ -15,9 +16,11 @@
 <meta name="description" content="A guide to the Google Antigravity mobile app — running AI coding agents from your phone, approvals, GitHub and Gemini connections. This site was built by Claude Sonnet 5.6 itself.">
 <style>
 :root{
-  --bg:#fbfbfc;--surface:#ffffff;--surface-2:#f4f5f7;--text:#0b0d12;--muted:#5b6472;
-  --accent:#4f46e5;--accent-hover:#4338ca;--accent-soft:rgba(79,70,229,.08);
-  --line:rgba(11,13,18,.09);--line-strong:rgba(11,13,18,.16);
+  --bg:#f7f8fc;--surface:#ffffff;--surface-2:#eef0f7;--text:#0a0f1e;--muted:#45526b;
+  --accent:#4338ca;--accent-hover:#3730a3;--accent-soft:rgba(67,56,202,.09);
+  --line:rgba(10,15,30,.11);--line-strong:rgba(10,15,30,.22);
+  --nav-bg:rgba(255,255,255,.82);--card-grad:linear-gradient(180deg,#ffffff,#fbfcff);
+  --glow:radial-gradient(720px 360px at 50% -80px,rgba(99,102,241,.14),transparent 70%);
   --code-bg:#0d1117;--code-text:#e6edf3;
   --shadow-sm:0 1px 2px rgba(11,13,18,.05),0 1px 3px rgba(11,13,18,.04);
   --shadow-md:0 4px 16px rgba(11,13,18,.06),0 12px 32px rgba(11,13,18,.06);
@@ -25,10 +28,12 @@
   --radius:16px;--container:1080px;
   color-scheme:light;
 }
-body.dark{
-  --bg:#08090c;--surface:#101218;--surface-2:#161922;--text:#f4f5f7;--muted:#9aa3b2;
-  --accent:#818cf8;--accent-hover:#a5b4fc;--accent-soft:rgba(129,140,248,.13);
-  --line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.18);
+html[data-theme="dark"] body,body.dark{
+  --bg:#060a17;--surface:#0d1428;--surface-2:#16203c;--text:#f2f5ff;--muted:#aebbd6;
+  --accent:#a5b4fc;--accent-hover:#c7d2fe;--accent-soft:rgba(129,140,248,.18);
+  --line:rgba(165,180,252,.20);--line-strong:rgba(165,180,252,.38);
+  --nav-bg:rgba(6,10,23,.86);--card-grad:linear-gradient(165deg,#121c36,#0b1224);
+  --glow:radial-gradient(760px 380px at 50% -80px,rgba(99,102,241,.34),transparent 70%),radial-gradient(560px 320px at 92% 12%,rgba(20,184,166,.13),transparent 70%);
   --code-bg:#0d1117;--code-text:#e6edf3;
   --shadow-sm:0 1px 2px rgba(0,0,0,.4);
   --shadow-md:0 4px 16px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.3);
@@ -39,7 +44,7 @@ body.dark{
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
   font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,"Noto Sans Bengali",sans-serif;
-  background:var(--bg);color:var(--text);line-height:1.65;font-size:16.5px;
+  background:var(--glow),var(--bg);background-attachment:fixed;color:var(--text);line-height:1.65;font-size:16.5px;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
   transition:background .25s ease,color .25s ease;
 }
@@ -50,14 +55,14 @@ body{
 /* ---------- Glass sticky navbar ---------- */
 header{
   position:sticky;top:0;z-index:50;
-  background:color-mix(in srgb,var(--bg) 72%,transparent);
+  background:var(--nav-bg);
   -webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);
   border-bottom:1px solid var(--line);
 }
 .navwrap{max-width:var(--container);margin:0 auto;padding:.55rem clamp(1rem,4vw,1.5rem);display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:60px}
 .logo{display:inline-flex;align-items:center;gap:.6rem;font-weight:650;letter-spacing:-.01em;color:var(--text);text-decoration:none;white-space:nowrap;font-size:.98rem;min-height:44px}
 .logo-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--accent);color:#fff;font-size:.95rem;flex:none;box-shadow:var(--shadow-sm)}
-body.dark .logo-mark{background:#4f46e5}
+html[data-theme="dark"] .logo-mark,body.dark .logo-mark{background:#4f46e5}
 .logo small{display:block;font-weight:500;color:var(--muted);font-size:.68rem;line-height:1.2;letter-spacing:.01em}
 nav.mainnav{display:flex;gap:.1rem;align-items:center}
 nav.mainnav a{color:var(--muted);text-decoration:none;font-weight:550;font-size:.875rem;padding:.55rem .65rem;border-radius:999px;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center;transition:color .15s,background .15s}
@@ -84,9 +89,9 @@ button{
 button:hover{background:var(--surface-2);transform:translateY(-1px)}
 button:active{transform:translateY(0)}
 button.primary,.btn-primary{background:var(--accent);color:#fff;border:1px solid transparent}
-body.dark button.primary,body.dark .btn-primary{background:#4f46e5}
+html[data-theme="dark"] button.primary,html[data-theme="dark"] .btn-primary,body.dark button.primary,body.dark .btn-primary{background:#4f46e5}
 button.primary:hover,.btn-primary:hover{background:var(--accent-hover);color:#fff}
-body.dark .btn-primary:hover{background:#4338ca}
+html[data-theme="dark"] .btn-primary:hover,body.dark .btn-primary:hover{background:#4338ca}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:48px;padding:.7rem 1.5rem;border-radius:999px;font-weight:600;font-size:.95rem;text-decoration:none;border:1px solid var(--line-strong);color:var(--text);background:var(--surface);box-shadow:var(--shadow-sm);transition:background .15s,transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-1px);box-shadow:var(--shadow-md)}
 .btn-primary{box-shadow:0 6px 20px rgba(79,70,229,.28)}
@@ -119,12 +124,12 @@ a{color:var(--accent);text-underline-offset:3px}
 /* ---------- Cards / grid ---------- */
 .grid{display:grid;gap:1rem;margin:1.6rem 0}
 @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+.card{background:var(--card-grad);border:1px solid var(--line);border-radius:var(--radius);padding:1.5rem;box-shadow:var(--shadow-sm);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
 .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-md);border-color:var(--line-strong)}
 .card b{color:var(--text);font-weight:650;font-size:1rem;display:block;margin-bottom:.45rem;letter-spacing:-.01em}
 .card p{font-size:.95rem}
 /* ---------- Demo / code ---------- */
-.demo{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(1.3rem,4vw,2rem);margin-top:1.6rem;box-shadow:var(--shadow-md);max-width:720px}
+.demo{background:var(--card-grad);border:1px solid var(--line);border-radius:20px;padding:clamp(1.3rem,4vw,2rem);margin-top:1.6rem;box-shadow:var(--shadow-md);max-width:720px}
 .demo .controls{flex-wrap:wrap;margin-top:1.1rem!important}
 .demo button{min-height:48px;padding:.65rem 1.4rem}
 code{font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface-2);border:1px solid var(--line);border-radius:7px;padding:.12rem .45rem;font-size:.88em;color:var(--text);word-break:break-all}
@@ -190,6 +195,36 @@ footer a:hover{color:var(--accent)}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* ---------- Premium dark / professional light polish ---------- */
+header{box-shadow:0 1px 0 var(--line),0 10px 34px rgba(2,6,23,.10)}
+.controls button{display:inline-grid;place-items:center;color:var(--text);background:var(--surface);border-color:var(--line-strong);font-weight:650}
+.controls button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.controls svg{width:20px;height:20px;display:block}
+#langBtn{padding:.55rem .85rem}
+.logo-mark{background:linear-gradient(140deg,#6366f1,#4338ca 55%,#0f766e);color:#fff;box-shadow:0 6px 18px rgba(79,70,229,.38)}
+.logo-mark svg{width:19px;height:19px;display:block}
+.card,.demo,label.check,#sources ul a{border-color:var(--line)}
+html[data-theme="dark"] .card,html[data-theme="dark"] .demo,html[data-theme="dark"] label.check,html[data-theme="dark"] #sources ul a{box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 34px rgba(0,0,0,.42)}
+html[data-theme="dark"] .card:hover,html[data-theme="dark"] #sources ul a:hover{border-color:var(--line-strong);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 18px 42px rgba(0,0,0,.5),0 0 0 1px rgba(129,140,248,.16)}
+html[data-theme="dark"] .badge,html[data-theme="dark"] .tabs,html[data-theme="dark"] .tab.active{background:var(--surface-2);border-color:var(--line-strong);color:var(--text)}
+html[data-theme="dark"] nav.mainnav a{color:var(--muted)}
+html[data-theme="dark"] nav.mainnav a:hover{color:#fff;background:var(--surface-2)}
+html[data-theme="dark"] .mobilemenu{background:var(--nav-bg)}
+html[data-theme="dark"] footer{background:linear-gradient(180deg,#0a1122,#060a17)}
+html[data-theme="dark"] code{background:#0a1122;border-color:var(--line-strong);color:#dbe4ff}
+html[data-theme="dark"] .hero img,html[data-theme="dark"] section img{border-color:var(--line-strong);box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#backTop{display:grid;place-items:center;color:var(--text);border-color:var(--line-strong)}
+#backTop svg{width:20px;height:20px}
+@media(max-width:560px){
+  .navwrap{gap:.5rem;padding:.5rem .75rem}
+  .logo{gap:.45rem;font-size:.9rem;min-width:0}
+  .logo>span:last-child{overflow:hidden;text-overflow:ellipsis}
+  .controls{gap:.35rem}
+  .controls button{min-width:44px;padding:.5rem .55rem}
+  #langBtn{font-size:.85rem}
+}
+@media(max-width:380px){.logo-mark{width:30px;height:30px}.logo{font-size:.84rem}}
 </style>
 </head>
 <body>
@@ -197,7 +232,7 @@ footer a:hover{color:var(--accent)}
 <header>
   <div class="navwrap">
     <a class="logo" href="#home" aria-label="Antigravity Guide — home">
-      <span class="logo-mark" aria-hidden="true">🛰️</span>
+      <span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-24 12 12)"/><circle cx="19.4" cy="7.6" r="1.6" fill="currentColor" stroke="none"/></svg></span>
       <span><span data-en="Antigravity Guide" data-bn="Antigravity গাইড">Antigravity Guide</span><small data-en="AI agents from your phone" data-bn="ফোন থেকে AI এজেন্ট">AI agents from your phone</small></span>
     </a>
     <nav class="mainnav" aria-label="Main navigation">
@@ -212,8 +247,8 @@ footer a:hover{color:var(--accent)}
     </nav>
     <div class="controls">
       <button id="langBtn" type="button" aria-label="Switch language">বাংলা</button>
-      <button id="themeBtn" type="button" aria-label="Toggle light or dark theme">🌙</button>
-      <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">☰</button>
+      <button id="themeBtn" type="button" aria-label="Switch to dark theme" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+      <button id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </div>
   <nav class="mobilemenu" id="mobileMenu" aria-label="Mobile navigation">
@@ -229,35 +264,35 @@ footer a:hover{color:var(--accent)}
 </header>
 <main>
   <div class="hero" id="home">
-    <span class="badge" data-bn="এই ওয়েবসাইটটি Claude Sonnet 5.6 নিজে বানিয়েছে" data-en="This website was built by Claude Sonnet 5.6 itself">এই ওয়েবসাইটটি Claude Sonnet 5.6 নিজে বানিয়েছে</span>
-    <h1 data-bn="পকেটেই আপনার AI কোডিং টিমের কন্ট্রোল রুম" data-en="Your AI coding team's control room, right in your pocket">পকেটেই আপনার AI কোডিং টিমের কন্ট্রোল রুম</h1>
-    <p data-bn="Google Antigravity-এর মোবাইল অ্যাপ দিয়ে ফোন থেকেই AI কোডিং এজেন্ট চালু করুন, কাজ দেখুন, আর গুরুত্বপূর্ণ ধাপে অনুমোদন দিন — ল্যাপটপ ছাড়াই।" data-en="With Google Antigravity's mobile app, launch AI coding agents from your phone, watch their work, and approve important steps — no laptop needed.">Google Antigravity-এর মোবাইল অ্যাপ দিয়ে ফোন থেকেই AI কোডিং এজেন্ট চালু করুন, কাজ দেখুন, আর গুরুত্বপূর্ণ ধাপে অনুমোদন দিন — ল্যাপটপ ছাড়াই।</p>
+    <span class="badge" data-bn="এই ওয়েবসাইটটি Claude Sonnet 5.6 নিজে বানিয়েছে" data-en="This website was built by Claude Sonnet 5.6 itself">This website was built by Claude Sonnet 5.6 itself</span>
+    <h1 data-bn="পকেটেই আপনার AI কোডিং টিমের কন্ট্রোল রুম" data-en="Your AI coding team's control room, right in your pocket">Your AI coding team's control room, right in your pocket</h1>
+    <p data-bn="Google Antigravity-এর মোবাইল অ্যাপ দিয়ে ফোন থেকেই AI কোডিং এজেন্ট চালু করুন, কাজ দেখুন, আর গুরুত্বপূর্ণ ধাপে অনুমোদন দিন — ল্যাপটপ ছাড়াই।" data-en="With Google Antigravity's mobile app, launch AI coding agents from your phone, watch their work, and approve important steps — no laptop needed.">With Google Antigravity's mobile app, launch AI coding agents from your phone, watch their work, and approve important steps — no laptop needed.</p>
     <div class="hero-actions"><a class="btn btn-primary" href="#start" data-en="Get started" data-bn="শুরু করুন">Get started</a><a class="btn" href="#demo" data-en="Try the approval demo" data-bn="অনুমোদন ডেমো দেখুন">Try the approval demo</a></div>
     
-    <img src="https://drupart.cz/sites/drupart.cz/files/2023-05/mobile-app-development.jpg" alt="ফোনে কোড দেখছেন একজন ডেভেলপার">
+    <img src="https://drupart.cz/sites/drupart.cz/files/2023-05/mobile-app-development.jpg" alt="A developer reviewing code on a phone" fetchpriority="high">
   </div>
 
   <section id="what">
     <p class="eyebrow" data-en="Overview" data-bn="সংক্ষেপে">Overview</p>
-    <h2 data-bn="Antigravity কী?" data-en="What is Antigravity?">Antigravity কী?</h2>
-    <p data-bn="Antigravity হলো Google-এর এজেন্ট-ভিত্তিক সফটওয়্যার বানানোর প্ল্যাটফর্ম। এখানে AI এজেন্টরা আপনার নির্দেশে কোড লেখে, ফাইল বদলায়, টার্মিনাল কমান্ড চালায় আর ব্রাউজারে যাচাই করে। মোবাইল অ্যাপটি সেই কাজের রিমোট কন্ট্রোল: ফোন থেকে নতুন কাজ শুরু করা, চলমান কাজ দেখা, প্রশ্নের উত্তর দেওয়া আর টার্মিনাল কমান্ড অনুমোদন বা বাতিল করা যায়।" data-en="Antigravity is Google's agent-based software-building platform. AI agents write code, edit files, run terminal commands and verify in a browser under your direction. The mobile app is the remote control for that work: start new tasks, watch running work, answer questions, and approve or deny terminal commands from your phone.">Antigravity হলো Google-এর এজেন্ট-ভিত্তিক সফটওয়্যার বানানোর প্ল্যাটফর্ম। এখানে AI এজেন্টরা আপনার নির্দেশে কোড লেখে, ফাইল বদলায়, টার্মিনাল কমান্ড চালায় আর ব্রাউজারে যাচাই করে। মোবাইল অ্যাপটি সেই কাজের রিমোট কন্ট্রোল: ফোন থেকে নতুন কাজ শুরু করা, চলমান কাজ দেখা, প্রশ্নের উত্তর দেওয়া আর টার্মিনাল কমান্ড অনুমোদন বা বাতিল করা যায়।</p>
+    <h2 data-bn="Antigravity কী?" data-en="What is Antigravity?">What is Antigravity?</h2>
+    <p data-bn="Antigravity হলো Google-এর এজেন্ট-ভিত্তিক সফটওয়্যার বানানোর প্ল্যাটফর্ম। এখানে AI এজেন্টরা আপনার নির্দেশে কোড লেখে, ফাইল বদলায়, টার্মিনাল কমান্ড চালায় আর ব্রাউজারে যাচাই করে। মোবাইল অ্যাপটি সেই কাজের রিমোট কন্ট্রোল: ফোন থেকে নতুন কাজ শুরু করা, চলমান কাজ দেখা, প্রশ্নের উত্তর দেওয়া আর টার্মিনাল কমান্ড অনুমোদন বা বাতিল করা যায়।" data-en="Antigravity is Google's agent-based software-building platform. AI agents write code, edit files, run terminal commands and verify in a browser under your direction. The mobile app is the remote control for that work: start new tasks, watch running work, answer questions, and approve or deny terminal commands from your phone.">Antigravity is Google's agent-based software-building platform. AI agents write code, edit files, run terminal commands and verify in a browser under your direction. The mobile app is the remote control for that work: start new tasks, watch running work, answer questions, and approve or deny terminal commands from your phone.</p>
     <div class="grid">
-      <div class="card"><b data-bn="☁️ Remote Agents (ক্লাউড)" data-en="☁️ Remote Agents (cloud)">☁️ Remote Agents (ক্লাউড)</b><p data-bn="এজেন্ট Google-এর আলাদা ক্লাউড পরিবেশে চলে। ল্যাপটপ বন্ধ থাকলেও কাজ চলতে থাকে। ফ্রি প্ল্যানসহ সব ব্যক্তিগত প্ল্যানে পাওয়া যায়, পেইড প্ল্যানে সীমা বেশি।" data-en="Agents run in an isolated Google-managed cloud environment. Work continues even with your laptop closed. Available on all personal plans including Free, with higher limits on paid plans.">এজেন্ট Google-এর আলাদা ক্লাউড পরিবেশে চলে। ল্যাপটপ বন্ধ থাকলেও কাজ চলতে থাকে। ফ্রি প্ল্যানসহ সব ব্যক্তিগত প্ল্যানে পাওয়া যায়, পেইড প্ল্যানে সীমা বেশি।</p></div>
-      <div class="card"><b data-bn="🖥️ Remote Control (নিজের কম্পিউটার)" data-en="🖥️ Remote Control (your computer)">🖥️ Remote Control (নিজের কম্পিউটার)</b><p data-bn="ফোন জোড়া লাগে আপনার ডেস্কটপ অ্যাপ, CLI বা Googlebook-এর সঙ্গে এনক্রিপ্ট করা সংযোগে। নিজের কম্পিউটারের ফাইল আর পরিবেশেই কাজ হয়, তাই কম্পিউটার চালু থাকতে হয়।" data-en="Your phone pairs with your desktop app, CLI or Googlebook over an encrypted connection. Work happens in your own computer's files and environment, so the computer must stay on.">ফোন জোড়া লাগে আপনার ডেস্কটপ অ্যাপ, CLI বা Googlebook-এর সঙ্গে এনক্রিপ্ট করা সংযোগে। নিজের কম্পিউটারের ফাইল আর পরিবেশেই কাজ হয়, তাই কম্পিউটার চালু থাকতে হয়।</p></div>
+      <div class="card"><b data-bn="☁️ Remote Agents (ক্লাউড)" data-en="☁️ Remote Agents (cloud)">☁️ Remote Agents (cloud)</b><p data-bn="এজেন্ট Google-এর আলাদা ক্লাউড পরিবেশে চলে। ল্যাপটপ বন্ধ থাকলেও কাজ চলতে থাকে। ফ্রি প্ল্যানসহ সব ব্যক্তিগত প্ল্যানে পাওয়া যায়, পেইড প্ল্যানে সীমা বেশি।" data-en="Agents run in an isolated Google-managed cloud environment. Work continues even with your laptop closed. Available on all personal plans including Free, with higher limits on paid plans.">Agents run in an isolated Google-managed cloud environment. Work continues even with your laptop closed. Available on all personal plans including Free, with higher limits on paid plans.</p></div>
+      <div class="card"><b data-bn="🖥️ Remote Control (নিজের কম্পিউটার)" data-en="🖥️ Remote Control (your computer)">🖥️ Remote Control (your computer)</b><p data-bn="ফোন জোড়া লাগে আপনার ডেস্কটপ অ্যাপ, CLI বা Googlebook-এর সঙ্গে এনক্রিপ্ট করা সংযোগে। নিজের কম্পিউটারের ফাইল আর পরিবেশেই কাজ হয়, তাই কম্পিউটার চালু থাকতে হয়।" data-en="Your phone pairs with your desktop app, CLI or Googlebook over an encrypted connection. Work happens in your own computer's files and environment, so the computer must stay on.">Your phone pairs with your desktop app, CLI or Googlebook over an encrypted connection. Work happens in your own computer's files and environment, so the computer must stay on.</p></div>
     </div>
-    <p data-bn="মনে রাখুন: ফোনে ফাইল ট্রি, টার্মিনাল বা Git স্ক্রিন নেই — আসল এডিটিং এখনো কম্পিউটারেই ভালো হয়। ফোন হলো নির্দেশ আর অনুমোদনের জায়গা।" data-en="Note: there is no file tree, terminal or Git screen on mobile — real editing still happens best on a computer. The phone is for directing and approving.">মনে রাখুন: ফোনে ফাইল ট্রি, টার্মিনাল বা Git স্ক্রিন নেই — আসল এডিটিং এখনো কম্পিউটারেই ভালো হয়। ফোন হলো নির্দেশ আর অনুমোদনের জায়গা।</p>
+    <p data-bn="মনে রাখুন: ফোনে ফাইল ট্রি, টার্মিনাল বা Git স্ক্রিন নেই — আসল এডিটিং এখনো কম্পিউটারেই ভালো হয়। ফোন হলো নির্দেশ আর অনুমোদনের জায়গা।" data-en="Note: there is no file tree, terminal or Git screen on mobile — real editing still happens best on a computer. The phone is for directing and approving.">Note: there is no file tree, terminal or Git screen on mobile — real editing still happens best on a computer. The phone is for directing and approving.</p>
   </section>
 
   <section id="demo">
     <p class="eyebrow" data-en="Interactive demo" data-bn="ইন্টারঅ্যাক্টিভ ডেমো">Interactive demo</p>
-    <h2 data-bn="অনুমোদন ডেমো — নিজে চেষ্টা করুন" data-en="Approval demo — try it yourself">অনুমোদন ডেমো — নিজে চেষ্টা করুন</h2>
-    <p data-bn="এজেন্ট গুরুত্বপূর্ণ কমান্ড চালানোর আগে আপনার অনুমতি চায়। নিচের ডেমোতে অনুমোদন বা বাতিল করে দেখুন কেমন লাগে:" data-en="Agents ask permission before important commands. Try approving or denying in this demo:">এজেন্ট গুরুত্বপূর্ণ কমান্ড চালানোর আগে আপনার অনুমতি চায়। নিচের ডেমোতে অনুমোদন বা বাতিল করে দেখুন কেমন লাগে:</p>
+    <h2 data-bn="অনুমোদন ডেমো — নিজে চেষ্টা করুন" data-en="Approval demo — try it yourself">Approval demo — try it yourself</h2>
+    <p data-bn="এজেন্ট গুরুত্বপূর্ণ কমান্ড চালানোর আগে আপনার অনুমতি চায়। নিচের ডেমোতে অনুমোদন বা বাতিল করে দেখুন কেমন লাগে:" data-en="Agents ask permission before important commands. Try approving or denying in this demo:">Agents ask permission before important commands. Try approving or denying in this demo:</p>
     <div class="demo">
-      <p><b data-bn="এজেন্ট চালাতে চায়:" data-en="The agent wants to run:">এজেন্ট চালাতে চায়:</b> <code>npm run build</code></p>
-      <p data-bn="উদ্দেশ্য: ওয়েবসাইটের প্রোডাকশন বিল্ড তৈরি করে ভুল আছে কিনা যাচাই করা।" data-en="Purpose: create the production build and check for errors.">উদ্দেশ্য: ওয়েবসাইটের প্রোডাকশন বিল্ড তৈরি করে ভুল আছে কিনা যাচাই করা।</p>
+      <p><b data-bn="এজেন্ট চালাতে চায়:" data-en="The agent wants to run:">The agent wants to run:</b> <code>npm run build</code></p>
+      <p data-bn="উদ্দেশ্য: ওয়েবসাইটের প্রোডাকশন বিল্ড তৈরি করে ভুল আছে কিনা যাচাই করা।" data-en="Purpose: create the production build and check for errors.">Purpose: create the production build and check for errors.</p>
       <div class="controls" style="margin-top:.7rem">
-        <button class="primary" type="button" onclick="decide(true)" data-bn="✅ অনুমোদন দিন" data-en="✅ Approve">✅ অনুমোদন দিন</button>
-        <button type="button" onclick="decide(false)" data-bn="⛔ বাতিল করুন" data-en="⛔ Deny">⛔ বাতিল করুন</button>
+        <button class="primary" type="button" onclick="decide(true)" data-bn="✅ অনুমোদন দিন" data-en="✅ Approve">✅ Approve</button>
+        <button type="button" onclick="decide(false)" data-bn="⛔ বাতিল করুন" data-en="⛔ Deny">⛔ Deny</button>
       </div>
       <p class="status" id="demoStatus"></p>
     </div>
@@ -265,92 +300,92 @@ footer a:hover{color:var(--accent)}
 
   <section id="start">
     <p class="eyebrow" data-en="Getting started" data-bn="শুরু করুন">Getting started</p>
-    <h2 data-bn="ধাপে ধাপে শুরু" data-en="Getting started, step by step">ধাপে ধাপে শুরু</h2>
+    <h2 data-bn="ধাপে ধাপে শুরু" data-en="Getting started, step by step">Getting started, step by step</h2>
     <div class="tabs">
-      <button class="tab active" type="button" onclick="showTab('cloud',this)" data-bn="☁️ ক্লাউড এজেন্ট" data-en="☁️ Cloud agent">☁️ ক্লাউড এজেন্ট</button>
-      <button class="tab" type="button" onclick="showTab('remote',this)" data-bn="🖥️ রিমোট কন্ট্রোল" data-en="🖥️ Remote control">🖥️ রিমোট কন্ট্রোল</button>
+      <button class="tab active" type="button" onclick="showTab('cloud',this)" data-bn="☁️ ক্লাউড এজেন্ট" data-en="☁️ Cloud agent">☁️ Cloud agent</button>
+      <button class="tab" type="button" onclick="showTab('remote',this)" data-bn="🖥️ রিমোট কন্ট্রোল" data-en="🖥️ Remote control">🖥️ Remote control</button>
     </div>
     <div id="tab-cloud">
       <ol>
-        <li data-bn="Google Play বা App Store থেকে Google Antigravity অ্যাপ ইনস্টল করুন (Android 14+ অথবা iOS/iPadOS 26+ লাগবে)।" data-en="Install the Google Antigravity app from Google Play or the App Store (Android 14+ or iOS/iPadOS 26+ required).">Google Play বা App Store থেকে Google Antigravity অ্যাপ ইনস্টল করুন (Android 14+ অথবা iOS/iPadOS 26+ লাগবে)।</li>
-        <li data-bn="নিজের Google অ্যাকাউন্ট দিয়ে সাইন ইন করুন আর নোটিফিকেশন চালু করুন, যাতে এজেন্টের প্রশ্ন এলে সঙ্গে সঙ্গে জানতে পারেন।" data-en="Sign in with your Google account and enable notifications so you know immediately when an agent needs you.">নিজের Google অ্যাকাউন্ট দিয়ে সাইন ইন করুন আর নোটিফিকেশন চালু করুন, যাতে এজেন্টের প্রশ্ন এলে সঙ্গে সঙ্গে জানতে পারেন।</li>
-        <li data-bn="New Thread খুলে Remote Agent বেছে নিন; চাইলে সংযুক্ত GitHub রিপোজিটরি থেকে, নয়তো প্রজেক্ট ছাড়াই নতুন ক্লাউড রান শুরু করুন।" data-en="Open a New Thread and choose a Remote Agent; start from a connected GitHub repository or as a standalone cloud run.">New Thread খুলে Remote Agent বেছে নিন; চাইলে সংযুক্ত GitHub রিপোজিটরি থেকে, নয়তো প্রজেক্ট ছাড়াই নতুন ক্লাউড রান শুরু করুন।</li>
-        <li data-bn="পরিষ্কার করে কাজটা লিখুন: কী বানাতে হবে, কোন প্রযুক্তিতে, আর শেষে কীভাবে যাচাই করতে হবে।" data-en="Describe the task clearly: what to build, with which technology, and how to verify it at the end.">পরিষ্কার করে কাজটা লিখুন: কী বানাতে হবে, কোন প্রযুক্তিতে, আর শেষে কীভাবে যাচাই করতে হবে।</li>
-        <li data-bn="কাজ চলার সময় ড্যাশবোর্ডে অগ্রগতি দেখুন; অনুমোদনের অনুরোধ এলে পড়ে বুঝে সিদ্ধান্ত দিন।" data-en="Watch progress on the dashboard; when an approval request arrives, read it carefully before deciding.">কাজ চলার সময় ড্যাশবোর্ডে অগ্রগতি দেখুন; অনুমোদনের অনুরোধ এলে পড়ে বুঝে সিদ্ধান্ত দিন।</li>
+        <li data-bn="Google Play বা App Store থেকে Google Antigravity অ্যাপ ইনস্টল করুন (Android 14+ অথবা iOS/iPadOS 26+ লাগবে)।" data-en="Install the Google Antigravity app from Google Play or the App Store (Android 14+ or iOS/iPadOS 26+ required).">Install the Google Antigravity app from Google Play or the App Store (Android 14+ or iOS/iPadOS 26+ required).</li>
+        <li data-bn="নিজের Google অ্যাকাউন্ট দিয়ে সাইন ইন করুন আর নোটিফিকেশন চালু করুন, যাতে এজেন্টের প্রশ্ন এলে সঙ্গে সঙ্গে জানতে পারেন।" data-en="Sign in with your Google account and enable notifications so you know immediately when an agent needs you.">Sign in with your Google account and enable notifications so you know immediately when an agent needs you.</li>
+        <li data-bn="New Thread খুলে Remote Agent বেছে নিন; চাইলে সংযুক্ত GitHub রিপোজিটরি থেকে, নয়তো প্রজেক্ট ছাড়াই নতুন ক্লাউড রান শুরু করুন।" data-en="Open a New Thread and choose a Remote Agent; start from a connected GitHub repository or as a standalone cloud run.">Open a New Thread and choose a Remote Agent; start from a connected GitHub repository or as a standalone cloud run.</li>
+        <li data-bn="পরিষ্কার করে কাজটা লিখুন: কী বানাতে হবে, কোন প্রযুক্তিতে, আর শেষে কীভাবে যাচাই করতে হবে।" data-en="Describe the task clearly: what to build, with which technology, and how to verify it at the end.">Describe the task clearly: what to build, with which technology, and how to verify it at the end.</li>
+        <li data-bn="কাজ চলার সময় ড্যাশবোর্ডে অগ্রগতি দেখুন; অনুমোদনের অনুরোধ এলে পড়ে বুঝে সিদ্ধান্ত দিন।" data-en="Watch progress on the dashboard; when an approval request arrives, read it carefully before deciding.">Watch progress on the dashboard; when an approval request arrives, read it carefully before deciding.</li>
       </ol>
     </div>
     <div id="tab-remote" hidden>
       <ol>
-        <li data-bn="কম্পিউটারে Antigravity ডেস্কটপ অ্যাপ বা CLI হালনাগাদ সংস্করণে চালু রাখুন।" data-en="Keep the Antigravity desktop app or CLI running on your computer, updated to a supported version.">কম্পিউটারে Antigravity ডেস্কটপ অ্যাপ বা CLI হালনাগাদ সংস্করণে চালু রাখুন।</li>
-        <li data-bn="ফোনের অ্যাপ থেকে QR কোড বা লিঙ্ক দিয়ে কম্পিউটারটি জোড়া লাগান; সংযোগ এনক্রিপ্ট করা থাকে।" data-en="Pair the computer from the phone app via QR code or link; the connection is encrypted.">ফোনের অ্যাপ থেকে QR কোড বা লিঙ্ক দিয়ে কম্পিউটারটি জোড়া লাগান; সংযোগ এনক্রিপ্ট করা থাকে।</li>
-        <li data-bn="বায়োমেট্রিক বা স্ক্রিন-লক যাচাই চালু রাখুন, যাতে অন্য কেউ আপনার সেশন ব্যবহার করতে না পারে।" data-en="Keep biometric or screen-lock authentication on so nobody else can use your session.">বায়োমেট্রিক বা স্ক্রিন-লক যাচাই চালু রাখুন, যাতে অন্য কেউ আপনার সেশন ব্যবহার করতে না পারে।</li>
-        <li data-bn="ফোন থেকে থ্রেড খুলে নির্দেশ দিন; এজেন্ট আপনার কম্পিউটারেই কাজ করবে, আপনি শুধু দেখবেন আর অনুমোদন দেবেন।" data-en="Open a thread from the phone and give instructions; the agent works on your computer while you watch and approve.">ফোন থেকে থ্রেড খুলে নির্দেশ দিন; এজেন্ট আপনার কম্পিউটারেই কাজ করবে, আপনি শুধু দেখবেন আর অনুমোদন দেবেন।</li>
+        <li data-bn="কম্পিউটারে Antigravity ডেস্কটপ অ্যাপ বা CLI হালনাগাদ সংস্করণে চালু রাখুন।" data-en="Keep the Antigravity desktop app or CLI running on your computer, updated to a supported version.">Keep the Antigravity desktop app or CLI running on your computer, updated to a supported version.</li>
+        <li data-bn="ফোনের অ্যাপ থেকে QR কোড বা লিঙ্ক দিয়ে কম্পিউটারটি জোড়া লাগান; সংযোগ এনক্রিপ্ট করা থাকে।" data-en="Pair the computer from the phone app via QR code or link; the connection is encrypted.">Pair the computer from the phone app via QR code or link; the connection is encrypted.</li>
+        <li data-bn="বায়োমেট্রিক বা স্ক্রিন-লক যাচাই চালু রাখুন, যাতে অন্য কেউ আপনার সেশন ব্যবহার করতে না পারে।" data-en="Keep biometric or screen-lock authentication on so nobody else can use your session.">Keep biometric or screen-lock authentication on so nobody else can use your session.</li>
+        <li data-bn="ফোন থেকে থ্রেড খুলে নির্দেশ দিন; এজেন্ট আপনার কম্পিউটারেই কাজ করবে, আপনি শুধু দেখবেন আর অনুমোদন দেবেন।" data-en="Open a thread from the phone and give instructions; the agent works on your computer while you watch and approve.">Open a thread from the phone and give instructions; the agent works on your computer while you watch and approve.</li>
       </ol>
     </div>
-    <img src="https://www.learningundefeated.org/wp-content/uploads/2025/09/AdobeStock_364284873.jpg" alt="ল্যাপটপে কোড লিখছেন একজন ডেভেলপার" style="margin-top:1rem">
+    <img src="https://www.learningundefeated.org/wp-content/uploads/2025/09/AdobeStock_364284873.jpg" alt="A developer writing code on a laptop" loading="lazy" decoding="async" style="margin-top:1rem">
   </section>
 
   <section id="connect">
     <p class="eyebrow" data-en="Integrations" data-bn="সংযোগ">Integrations</p>
-    <h2 data-bn="GitHub ও Gemini Helium সংযোগ" data-en="Connecting GitHub and Gemini Helium">GitHub ও Gemini Helium সংযোগ</h2>
-    <p data-bn="GitHub রিপোজিটরি সংযুক্ত করলে ক্লাউড এজেন্ট সরাসরি আপনার বিদ্যমান প্রজেক্টে কাজ শুরু করতে পারে — নতুন ফিচার, বাগ ঠিক করা বা ওয়েবসাইট হালনাগাদ। কাজ শেষে পরিবর্তনগুলো নিজে যাচাই করে তারপর মার্জ বা পুশ করুন; এজেন্টের কথায় অন্ধভাবে ভরসা করবেন না।" data-en="Connect a GitHub repository and a cloud agent can start work directly on your existing project — a new feature, a bug fix, or a website update. Verify the changes yourself before merging or pushing; never trust the agent blindly.">GitHub রিপোজিটরি সংযুক্ত করলে ক্লাউড এজেন্ট সরাসরি আপনার বিদ্যমান প্রজেক্টে কাজ শুরু করতে পারে — নতুন ফিচার, বাগ ঠিক করা বা ওয়েবসাইট হালনাগাদ। কাজ শেষে পরিবর্তনগুলো নিজে যাচাই করে তারপর মার্জ বা পুশ করুন; এজেন্টের কথায় অন্ধভাবে ভরসা করবেন না।</p>
-    <p data-bn="Antigravity-এর ভেতরে Google-এর Gemini মডেলগুলোই মূল শক্তি; নতুন Helium-এর মতো হালকা ও দ্রুত মডেল এলে মডেল বাছাইয়ের জায়গা থেকে সেটি বেছে নেওয়া যায় কিনা দেখুন। কোন মডেল আপনার প্ল্যানে আছে, তা অ্যাপের ভেতরেই যাচাই করুন — প্ল্যান অনুযায়ী মডেলের সুযোগ বদলায়।" data-en="Google's Gemini models power Antigravity; when a light, fast model like the new Helium arrives, check the model picker to select it. Verify which models your plan includes inside the app — model access varies by plan.">Antigravity-এর ভেতরে Google-এর Gemini মডেলগুলোই মূল শক্তি; নতুন Helium-এর মতো হালকা ও দ্রুত মডেল এলে মডেল বাছাইয়ের জায়গা থেকে সেটি বেছে নেওয়া যায় কিনা দেখুন। কোন মডেল আপনার প্ল্যানে আছে, তা অ্যাপের ভেতরেই যাচাই করুন — প্ল্যান অনুযায়ী মডেলের সুযোগ বদলায়।</p>
+    <h2 data-bn="GitHub ও Gemini Helium সংযোগ" data-en="Connecting GitHub and Gemini Helium">Connecting GitHub and Gemini Helium</h2>
+    <p data-bn="GitHub রিপোজিটরি সংযুক্ত করলে ক্লাউড এজেন্ট সরাসরি আপনার বিদ্যমান প্রজেক্টে কাজ শুরু করতে পারে — নতুন ফিচার, বাগ ঠিক করা বা ওয়েবসাইট হালনাগাদ। কাজ শেষে পরিবর্তনগুলো নিজে যাচাই করে তারপর মার্জ বা পুশ করুন; এজেন্টের কথায় অন্ধভাবে ভরসা করবেন না।" data-en="Connect a GitHub repository and a cloud agent can start work directly on your existing project — a new feature, a bug fix, or a website update. Verify the changes yourself before merging or pushing; never trust the agent blindly.">Connect a GitHub repository and a cloud agent can start work directly on your existing project — a new feature, a bug fix, or a website update. Verify the changes yourself before merging or pushing; never trust the agent blindly.</p>
+    <p data-bn="Antigravity-এর ভেতরে Google-এর Gemini মডেলগুলোই মূল শক্তি; নতুন Helium-এর মতো হালকা ও দ্রুত মডেল এলে মডেল বাছাইয়ের জায়গা থেকে সেটি বেছে নেওয়া যায় কিনা দেখুন। কোন মডেল আপনার প্ল্যানে আছে, তা অ্যাপের ভেতরেই যাচাই করুন — প্ল্যান অনুযায়ী মডেলের সুযোগ বদলায়।" data-en="Google's Gemini models power Antigravity; when a light, fast model like the new Helium arrives, check the model picker to select it. Verify which models your plan includes inside the app — model access varies by plan.">Google's Gemini models power Antigravity; when a light, fast model like the new Helium arrives, check the model picker to select it. Verify which models your plan includes inside the app — model access varies by plan.</p>
   </section>
 
   <section id="prompts">
     <p class="eyebrow" data-en="Prompt library" data-bn="প্রম্পট সংগ্রহ">Prompt library</p>
-    <h2 data-bn="ফোন থেকে ওয়েবসাইট বানানোর আইডিয়া ও কপি প্রম্পট" data-en="Website ideas from your phone, with copy-ready prompts">ফোন থেকে ওয়েবসাইট বানানোর আইডিয়া ও কপি প্রম্পট</h2>
+    <h2 data-bn="ফোন থেকে ওয়েবসাইট বানানোর আইডিয়া ও কপি প্রম্পট" data-en="Website ideas from your phone, with copy-ready prompts">Website ideas from your phone, with copy-ready prompts</h2>
     <ul>
-      <li data-bn="নিজের পোর্টফোলিও সাইট — কাজ, দক্ষতা আর যোগাযোগ এক পেজে।" data-en="A personal portfolio site — work, skills and contact on one page.">নিজের পোর্টফোলিও সাইট — কাজ, দক্ষতা আর যোগাযোগ এক পেজে।</li>
-      <li data-bn="স্থানীয় ব্যবসার ল্যান্ডিং পেজ — সেবা, ছবি আর ফোন নম্বরসহ।" data-en="A local business landing page — services, photos and a phone number.">স্থানীয় ব্যবসার ল্যান্ডিং পেজ — সেবা, ছবি আর ফোন নম্বরসহ।</li>
-      <li data-bn="বাংলা ব্লগ বা গাইড সাইট — পছন্দের বিষয়ে লেখা সাজিয়ে।" data-en="A Bengali blog or guide site — articles arranged around a favourite topic.">বাংলা ব্লগ বা গাইড সাইট — পছন্দের বিষয়ে লেখা সাজিয়ে।</li>
+      <li data-bn="নিজের পোর্টফোলিও সাইট — কাজ, দক্ষতা আর যোগাযোগ এক পেজে।" data-en="A personal portfolio site — work, skills and contact on one page.">A personal portfolio site — work, skills and contact on one page.</li>
+      <li data-bn="স্থানীয় ব্যবসার ল্যান্ডিং পেজ — সেবা, ছবি আর ফোন নম্বরসহ।" data-en="A local business landing page — services, photos and a phone number.">A local business landing page — services, photos and a phone number.</li>
+      <li data-bn="বাংলা ব্লগ বা গাইড সাইট — পছন্দের বিষয়ে লেখা সাজিয়ে।" data-en="A Bengali blog or guide site — articles arranged around a favourite topic.">A Bengali blog or guide site — articles arranged around a favourite topic.</li>
     </ul>
-    <h3 data-bn="কপি করে ব্যবহার করুন" data-en="Copy and use">কপি করে ব্যবহার করুন</h3>
+    <h3 data-bn="কপি করে ব্যবহার করুন" data-en="Copy and use">Copy and use</h3>
     <div class="prompt" id="prompt1">Build a premium, phone-first website in Bengali with a বাংলা/English toggle and light/dark theme. Topic: [আপনার বিষয়]. Use real photos, clear sections, an FAQ, and verify the build before finishing. Do not invent facts; cite sources where needed.</div>
-    <button type="button" onclick="copyPrompt('prompt1',this)" data-bn="📋 প্রম্পট কপি করুন" data-en="📋 Copy prompt">📋 প্রম্পট কপি করুন</button>
+    <button type="button" onclick="copyPrompt('prompt1',this)" data-bn="📋 প্রম্পট কপি করুন" data-en="📋 Copy prompt">📋 Copy prompt</button>
     <div class="prompt" id="prompt2">Review this repository, fix any build errors, improve the mobile layout, and show me a summary of every change before pushing anything.</div>
-    <button type="button" onclick="copyPrompt('prompt2',this)" data-bn="📋 প্রম্পট কপি করুন" data-en="📋 Copy prompt">📋 প্রম্পট কপি করুন</button>
+    <button type="button" onclick="copyPrompt('prompt2',this)" data-bn="📋 প্রম্পট কপি করুন" data-en="📋 Copy prompt">📋 Copy prompt</button>
   </section>
 
   <section id="safety">
     <p class="eyebrow" data-en="Safety" data-bn="নিরাপত্তা">Safety</p>
-    <h2 data-bn="সীমাবদ্ধতা ও সতর্কতা চেকলিস্ট" data-en="Limits and safety checklist">সীমাবদ্ধতা ও সতর্কতা চেকলিস্ট</h2>
-    <label class="check"><input type="checkbox"> <span data-bn="অনুমোদনের আগে প্রতিটি কমান্ড পড়ে বুঝেছি — অচেনা কমান্ড অনুমোদন দেব না।" data-en="I read and understand every command before approving — no approving unfamiliar commands.">অনুমোদনের আগে প্রতিটি কমান্ড পড়ে বুঝেছি — অচেনা কমান্ড অনুমোদন দেব না।</span></label>
-    <label class="check"><input type="checkbox"> <span data-bn="এজেন্টের বানানো কোড নিজে যাচাই করেছি; ভুল থাকতে পারে।" data-en="I verified the agent's code myself; it can contain mistakes.">এজেন্টের বানানো কোড নিজে যাচাই করেছি; ভুল থাকতে পারে।</span></label>
-    <label class="check"><input type="checkbox"> <span data-bn="গোপন তথ্য (পাসওয়ার্ড, API কী) প্রম্পটে বা রিপোজিটরিতে রাখিনি।" data-en="No secrets (passwords, API keys) in prompts or repositories.">গোপন তথ্য (পাসওয়ার্ড, API কী) প্রম্পটে বা রিপোজিটরিতে রাখিনি।</span></label>
-    <label class="check"><input type="checkbox"> <span data-bn="আমার অঞ্চলে অ্যাপটি পাওয়া যায় কিনা স্টোরে যাচাই করেছি; সব দেশে একসঙ্গে আসে না।" data-en="I checked store availability in my region; rollouts are not simultaneous everywhere.">আমার অঞ্চলে অ্যাপটি পাওয়া যায় কিনা স্টোরে যাচাই করেছি; সব দেশে একসঙ্গে আসে না।</span></label>
-    <label class="check"><input type="checkbox"> <span data-bn="ফ্রি প্ল্যানের ব্যবহার-সীমা জানি; বড় কাজে সীমা শেষ হতে পারে।" data-en="I know the free plan's usage limits; big tasks may exhaust them.">ফ্রি প্ল্যানের ব্যবহার-সীমা জানি; বড় কাজে সীমা শেষ হতে পারে।</span></label>
-    <label class="check"><input type="checkbox"> <span data-bn="গুরুত্বপূর্ণ ফাইলের ব্যাকআপ আছে, যাতে ভুল হলে ফিরে যাওয়া যায়।" data-en="Important files are backed up so I can roll back if something goes wrong.">গুরুত্বপূর্ণ ফাইলের ব্যাকআপ আছে, যাতে ভুল হলে ফিরে যাওয়া যায়।</span></label>
+    <h2 data-bn="সীমাবদ্ধতা ও সতর্কতা চেকলিস্ট" data-en="Limits and safety checklist">Limits and safety checklist</h2>
+    <label class="check"><input type="checkbox"> <span data-bn="অনুমোদনের আগে প্রতিটি কমান্ড পড়ে বুঝেছি — অচেনা কমান্ড অনুমোদন দেব না।" data-en="I read and understand every command before approving — no approving unfamiliar commands.">I read and understand every command before approving — no approving unfamiliar commands.</span></label>
+    <label class="check"><input type="checkbox"> <span data-bn="এজেন্টের বানানো কোড নিজে যাচাই করেছি; ভুল থাকতে পারে।" data-en="I verified the agent's code myself; it can contain mistakes.">I verified the agent's code myself; it can contain mistakes.</span></label>
+    <label class="check"><input type="checkbox"> <span data-bn="গোপন তথ্য (পাসওয়ার্ড, API কী) প্রম্পটে বা রিপোজিটরিতে রাখিনি।" data-en="No secrets (passwords, API keys) in prompts or repositories.">No secrets (passwords, API keys) in prompts or repositories.</span></label>
+    <label class="check"><input type="checkbox"> <span data-bn="আমার অঞ্চলে অ্যাপটি পাওয়া যায় কিনা স্টোরে যাচাই করেছি; সব দেশে একসঙ্গে আসে না।" data-en="I checked store availability in my region; rollouts are not simultaneous everywhere.">I checked store availability in my region; rollouts are not simultaneous everywhere.</span></label>
+    <label class="check"><input type="checkbox"> <span data-bn="ফ্রি প্ল্যানের ব্যবহার-সীমা জানি; বড় কাজে সীমা শেষ হতে পারে।" data-en="I know the free plan's usage limits; big tasks may exhaust them.">I know the free plan's usage limits; big tasks may exhaust them.</span></label>
+    <label class="check"><input type="checkbox"> <span data-bn="গুরুত্বপূর্ণ ফাইলের ব্যাকআপ আছে, যাতে ভুল হলে ফিরে যাওয়া যায়।" data-en="Important files are backed up so I can roll back if something goes wrong.">Important files are backed up so I can roll back if something goes wrong.</span></label>
   </section>
 
   <section id="faq">
     <p class="eyebrow" data-en="FAQ" data-bn="প্রশ্নোত্তর">FAQ</p>
-    <h2 data-bn="সাধারণ প্রশ্ন (FAQ)" data-en="Frequently asked questions">সাধারণ প্রশ্ন (FAQ)</h2>
-    <details><summary data-bn="ফোন দিয়েই কি পুরো ওয়েবসাইট বানানো যাবে?" data-en="Can I build a whole website from my phone?">ফোন দিয়েই কি পুরো ওয়েবসাইট বানানো যাবে?</summary>
-    <p data-bn="নির্দেশ দেওয়া, কাজ দেখা আর অনুমোদন ফোন থেকেই হয়; ক্লাউড এজেন্ট ল্যাপটপ ছাড়াই কাজ করে। তবে সূক্ষ্ম এডিটিং আর চূড়ান্ত যাচাই কম্পিউটারে সহজ।" data-en="Directing, watching and approving all happen from the phone; cloud agents work without a laptop. Fine editing and final verification are still easier on a computer.">নির্দেশ দেওয়া, কাজ দেখা আর অনুমোদন ফোন থেকেই হয়; ক্লাউড এজেন্ট ল্যাপটপ ছাড়াই কাজ করে। তবে সূক্ষ্ম এডিটিং আর চূড়ান্ত যাচাই কম্পিউটারে সহজ।</p></details>
-    <details><summary data-bn="এটা কি ফ্রি?" data-en="Is it free?">এটা কি ফ্রি?</summary>
-    <p data-bn="ব্যক্তিগত ফ্রি প্ল্যানে Remote Agents ব্যবহার করা যায়, তবে ব্যবহারের সীমা থাকে; পেইড প্ল্যানে সীমা ও মডেলের সুযোগ বেশি। বর্তমান শর্ত অ্যাপের ভেতরে যাচাই করুন।" data-en="Remote Agents work on the personal Free plan with usage limits; paid plans raise limits and model access. Verify current terms inside the app.">ব্যক্তিগত ফ্রি প্ল্যানে Remote Agents ব্যবহার করা যায়, তবে ব্যবহারের সীমা থাকে; পেইড প্ল্যানে সীমা ও মডেলের সুযোগ বেশি। বর্তমান শর্ত অ্যাপের ভেতরে যাচাই করুন।</p></details>
-    <details><summary data-bn="আমার ফোনে চলবে তো?" data-en="Will it run on my phone?">আমার ফোনে চলবে তো?</summary>
-    <p data-bn="Android 14 বা তার পরের সংস্করণ, অথবা iOS/iPadOS 26 বা তার পরের সংস্করণ লাগে। অঞ্চলভেদে পাওয়া যাওয়া বদলাতে পারে, তাই স্টোরে দেখে নিন।" data-en="You need Android 14 or later, or iOS/iPadOS 26 or later. Availability varies by region, so check your store.">Android 14 বা তার পরের সংস্করণ, অথবা iOS/iPadOS 26 বা তার পরের সংস্করণ লাগে। অঞ্চলভেদে পাওয়া যাওয়া বদলাতে পারে, তাই স্টোরে দেখে নিন।</p></details>
-    <details><summary data-bn="এজেন্ট ভুল করলে কী হবে?" data-en="What if the agent makes a mistake?">এজেন্ট ভুল করলে কী হবে?</summary>
-    <p data-bn="সেজন্যই অনুমোদনের ধাপ আছে। পরিবর্তন যাচাই করুন, Git-এ আগের সংস্করণে ফিরে যাওয়ার সুযোগ রাখুন, আর গুরুত্বপূর্ণ কাজে ব্যাকআপ নিন।" data-en="That is what the approval step is for. Review changes, keep Git history so you can roll back, and back up important work.">সেজন্যই অনুমোদনের ধাপ আছে। পরিবর্তন যাচাই করুন, Git-এ আগের সংস্করণে ফিরে যাওয়ার সুযোগ রাখুন, আর গুরুত্বপূর্ণ কাজে ব্যাকআপ নিন।</p></details>
+    <h2 data-bn="সাধারণ প্রশ্ন (FAQ)" data-en="Frequently asked questions">Frequently asked questions</h2>
+    <details><summary data-bn="ফোন দিয়েই কি পুরো ওয়েবসাইট বানানো যাবে?" data-en="Can I build a whole website from my phone?">Can I build a whole website from my phone?</summary>
+    <p data-bn="নির্দেশ দেওয়া, কাজ দেখা আর অনুমোদন ফোন থেকেই হয়; ক্লাউড এজেন্ট ল্যাপটপ ছাড়াই কাজ করে। তবে সূক্ষ্ম এডিটিং আর চূড়ান্ত যাচাই কম্পিউটারে সহজ।" data-en="Directing, watching and approving all happen from the phone; cloud agents work without a laptop. Fine editing and final verification are still easier on a computer.">Directing, watching and approving all happen from the phone; cloud agents work without a laptop. Fine editing and final verification are still easier on a computer.</p></details>
+    <details><summary data-bn="এটা কি ফ্রি?" data-en="Is it free?">Is it free?</summary>
+    <p data-bn="ব্যক্তিগত ফ্রি প্ল্যানে Remote Agents ব্যবহার করা যায়, তবে ব্যবহারের সীমা থাকে; পেইড প্ল্যানে সীমা ও মডেলের সুযোগ বেশি। বর্তমান শর্ত অ্যাপের ভেতরে যাচাই করুন।" data-en="Remote Agents work on the personal Free plan with usage limits; paid plans raise limits and model access. Verify current terms inside the app.">Remote Agents work on the personal Free plan with usage limits; paid plans raise limits and model access. Verify current terms inside the app.</p></details>
+    <details><summary data-bn="আমার ফোনে চলবে তো?" data-en="Will it run on my phone?">Will it run on my phone?</summary>
+    <p data-bn="Android 14 বা তার পরের সংস্করণ, অথবা iOS/iPadOS 26 বা তার পরের সংস্করণ লাগে। অঞ্চলভেদে পাওয়া যাওয়া বদলাতে পারে, তাই স্টোরে দেখে নিন।" data-en="You need Android 14 or later, or iOS/iPadOS 26 or later. Availability varies by region, so check your store.">You need Android 14 or later, or iOS/iPadOS 26 or later. Availability varies by region, so check your store.</p></details>
+    <details><summary data-bn="এজেন্ট ভুল করলে কী হবে?" data-en="What if the agent makes a mistake?">What if the agent makes a mistake?</summary>
+    <p data-bn="সেজন্যই অনুমোদনের ধাপ আছে। পরিবর্তন যাচাই করুন, Git-এ আগের সংস্করণে ফিরে যাওয়ার সুযোগ রাখুন, আর গুরুত্বপূর্ণ কাজে ব্যাকআপ নিন।" data-en="That is what the approval step is for. Review changes, keep Git history so you can roll back, and back up important work.">That is what the approval step is for. Review changes, keep Git history so you can roll back, and back up important work.</p></details>
   </section>
 
   <section id="sources">
     <p class="eyebrow" data-en="References" data-bn="তথ্যসূত্র">References</p>
-    <h2 data-bn="অফিসিয়াল তথ্যসূত্র" data-en="Official sources">অফিসিয়াল তথ্যসূত্র</h2>
+    <h2 data-bn="অফিসিয়াল তথ্যসূত্র" data-en="Official sources">Official sources</h2>
     <ul>
       <li><a href="https://9to5google.com/2026/12/21/google-antigravity-android-iphone/" target="_blank" rel="noopener">9to5Google — Google releases Antigravity app on Android and iPhone</a></li>
       <li><a href="https://dirtystatic.com/articles/google-antigravity-mobile-app-is-coming-very-soon/" target="_blank" rel="noopener">Google Antigravity Mobile documentation summary</a></li>
       <li><a href="https://whatisagenticai.net/blog/antigravity-mobile-app/" target="_blank" rel="noopener">Antigravity Mobile App explained</a></li>
     </ul>
-    <p data-bn="তথ্য যাচাই করে নিন অফিসিয়াল ডকুমেন্টেশনে; ফিচার ও শর্ত বদলাতে পারে।" data-en="Verify details in the official documentation; features and terms can change.">তথ্য যাচাই করে নিন অফিসিয়াল ডকুমেন্টেশনে; ফিচার ও শর্ত বদলাতে পারে।</p>
+    <p data-bn="তথ্য যাচাই করে নিন অফিসিয়াল ডকুমেন্টেশনে; ফিচার ও শর্ত বদলাতে পারে।" data-en="Verify details in the official documentation; features and terms can change.">Verify details in the official documentation; features and terms can change.</p>
   </section>
 </main>
 <footer>
   <div class="footerwrap">
     <div>
-      <a class="logo" href="#home"><span class="logo-mark" aria-hidden="true">🛰️</span><span data-en="Antigravity Guide" data-bn="Antigravity গাইড">Antigravity Guide</span></a>
+      <a class="logo" href="#home"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="10" ry="4.4" transform="rotate(-24 12 12)"/><circle cx="19.4" cy="7.6" r="1.6" fill="currentColor" stroke="none"/></svg></span><span data-en="Antigravity Guide" data-bn="Antigravity গাইড">Antigravity Guide</span></a>
       <p style="margin-top:.7rem" data-en="A practical guide to running AI coding agents from your phone with Google Antigravity — approvals, connections, prompts and safety." data-bn="Google Antigravity দিয়ে ফোন থেকে AI কোডিং এজেন্ট চালানোর ব্যবহারিক গাইড — অনুমোদন, সংযোগ, প্রম্পট ও সতর্কতা।">A practical guide to running AI coding agents from your phone with Google Antigravity — approvals, connections, prompts and safety.</p>
       <p style="margin-top:.6rem" data-en="Independent educational guide, not an official Google site. Features and terms can change — verify with the official sources above." data-bn="স্বতন্ত্র শিক্ষামূলক গাইড, Google-এর অফিসিয়াল সাইট নয়। ফিচার ও শর্ত বদলাতে পারে — উপরের অফিসিয়াল সূত্রে যাচাই করুন।">Independent educational guide, not an official Google site. Features and terms can change — verify with the official sources above.</p>
     </div>
@@ -380,7 +415,7 @@ footer a:hover{color:var(--accent)}
     <p data-en="© 2026 Isahak Ali. This guide website was built by Claude Sonnet 5.6 itself." data-bn="© 2026 Isahak Ali। এই গাইড ওয়েবসাইটটি Claude Sonnet 5.6 নিজে বানিয়েছে।">© 2026 Isahak Ali. This guide website was built by Claude Sonnet 5.6 itself.</p>
   </div>
 </footer>
-<button id="backTop" type="button" aria-label="Back to top">↑</button>
+<button id="backTop" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
 <script>
 let lang='en';
 document.querySelectorAll('[data-bn]').forEach(function(el){ el.textContent = el.dataset.en; });
@@ -390,9 +425,20 @@ document.getElementById('langBtn').addEventListener('click',function(){
   document.querySelectorAll('[data-bn]').forEach(function(el){ el.textContent = el.dataset[lang]; });
   this.textContent = lang==='bn' ? 'English' : 'বাংলা';
 });
+var MOON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>',SUN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+function applyTheme(t,save){
+  document.documentElement.dataset.theme=t;
+  document.body.classList.toggle('dark',t==='dark');
+  var b=document.getElementById('themeBtn');
+  b.innerHTML=t==='dark'?SUN:MOON;
+  b.setAttribute('aria-pressed',String(t==='dark'));
+  b.setAttribute('aria-label',t==='dark'?'Switch to light theme':'Switch to dark theme');
+  var m=document.getElementById('themeColor'); if(m)m.setAttribute('content',t==='dark'?'#060a17':'#f7f8fc');
+  if(save){try{localStorage.setItem('antigravity-theme',t);}catch(e){}}
+}
+applyTheme(document.documentElement.dataset.theme==='dark'?'dark':'light',false);
 document.getElementById('themeBtn').addEventListener('click',function(){
-  document.body.classList.toggle('dark');
-  this.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+  applyTheme(document.documentElement.dataset.theme==='dark'?'light':'dark',true);
 });
 function decide(ok){
   document.getElementById('demoStatus').textContent = ok
@@ -415,12 +461,12 @@ function copyPrompt(id,btn){
 
 // Mobile hamburger menu
 const menuBtn=document.getElementById('menuBtn'), mobileMenu=document.getElementById('mobileMenu');
-function closeMenu(){mobileMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open menu');menuBtn.textContent='☰';}
+function closeMenu(){mobileMenu.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.setAttribute('aria-label','Open menu');menuBtn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';}
 menuBtn.addEventListener('click',function(){
   const open=mobileMenu.classList.toggle('open');
   menuBtn.setAttribute('aria-expanded',String(open));
   menuBtn.setAttribute('aria-label',open?'Close menu':'Open menu');
-  menuBtn.textContent=open?'✕':'☰';
+  menuBtn.innerHTML=open?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
 });
 mobileMenu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeMenu);});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')closeMenu();});
@@ -453,13 +499,6 @@ document.querySelectorAll('section[id]').forEach(function(sec){spy.observe(sec);
     });
   },{threshold:.08, rootMargin:'0px 0px -6% 0px'});
   targets.forEach(function(el){ io.observe(el); });
-})();
-// Follow the system theme on first load; the toggle still overrides it
-(function(){
-  if(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches){
-    document.body.classList.add('dark');
-    document.getElementById('themeBtn').textContent = '☀️';
-  }
 })();
 </script>
 </body>
